@@ -1,0 +1,863 @@
+<title>8月の応募減はなぜ起きたか</title>
+
+<style>
+  :root {
+    color-scheme: light;
+    --paper:        #F5F3EF;
+    --raised:       #FCFBF8;
+    --sunken:       #EDEAE3;
+    --ink:          #1E1B16;
+    --ink-2:        #5C554A;
+    --ink-3:        #8C8478;
+    --rule:         #DFDAD1;
+    --grid:         #E6E1D8;
+    --ph-a:         #E0A24E;
+    --ph-b:         #B0701F;
+    --ph-c:         #6E430E;
+    --critical:     #A83228;
+    --accent-soft:  #F0E4CE;
+
+    --serif: "Hiragino Mincho ProN", "HiraMinProN-W3", "Yu Mincho", "YuMincho", "Noto Serif JP", "Songti SC", serif;
+    --sans:  "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+    --mono:  ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper:       #16140F;
+      --raised:      #1F1C15;
+      --sunken:      #100E0A;
+      --ink:         #F0EBE1;
+      --ink-2:       #B5AC9B;
+      --ink-3:       #857C6D;
+      --rule:        #322D24;
+      --grid:        #2A251D;
+      --ph-a:        #8C5A1C;
+      --ph-b:        #C08434;
+      --ph-c:        #E8BE7C;
+      --critical:    #E08076;
+      --accent-soft: #2E2517;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper:       #16140F;
+    --raised:      #1F1C15;
+    --sunken:      #100E0A;
+    --ink:         #F0EBE1;
+    --ink-2:       #B5AC9B;
+    --ink-3:       #857C6D;
+    --rule:        #322D24;
+    --grid:        #2A251D;
+    --ph-a:        #8C5A1C;
+    --ph-b:        #C08434;
+    --ph-c:        #E8BE7C;
+    --critical:    #E08076;
+    --accent-soft: #2E2517;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.85;
+    margin: 0;
+    padding: 0 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  .col  { max-width: 660px; }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    border-bottom: 2px solid var(--ink);
+    padding: 56px 0 20px;
+    margin-bottom: 44px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    margin: 0 0 18px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(30px, 5.2vw, 46px);
+    line-height: 1.28;
+    letter-spacing: .01em;
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+  }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--ph-b);
+    padding: 30px 32px;
+    margin-bottom: 12px;
+  }
+  .verdict .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    color: var(--ph-b);
+    margin: 0 0 14px;
+  }
+  .verdict p {
+    font-family: var(--serif);
+    font-size: clamp(18px, 2.6vw, 22px);
+    line-height: 1.75;
+    margin: 0 0 14px;
+    text-wrap: pretty;
+  }
+  .verdict p:last-child { margin-bottom: 0; font-size: 16px; font-family: var(--sans); color: var(--ink-2); line-height: 1.85; }
+  mark {
+    background: var(--accent-soft);
+    color: inherit;
+    padding: 0 .18em;
+  }
+
+  /* ---------- stat row ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 32px 0 64px;
+  }
+  .stat { background: var(--paper); padding: 22px 24px 24px; }
+  .stat dt {
+    font-size: 12px;
+    color: var(--ink-2);
+    letter-spacing: .04em;
+    margin: 0 0 10px;
+    line-height: 1.6;
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -.01em;
+  }
+  .stat dd .u { font-size: 14px; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
+  .stat dd .arrow { color: var(--ink-3); margin: 0 6px; font-size: 20px; }
+  .stat .note { display: block; margin-top: 10px; font-size: 11.5px; font-family: var(--sans); color: var(--ink-3); line-height: 1.65; }
+
+  /* ---------- sections ---------- */
+  section { margin-bottom: 68px; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(21px, 3.2vw, 27px);
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    margin: 34px 0 12px;
+  }
+  p { margin: 0 0 18px; text-wrap: pretty; }
+  .col p:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: .95em; }
+
+  /* ---------- figures ---------- */
+  figure {
+    margin: 32px 0 0;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    padding: 26px 26px 20px;
+  }
+  figcaption {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.75;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .fig-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .fig-sub { font-size: 12px; color: var(--ink-3); margin: 0 0 20px; }
+  .chart-scroll { overflow-x: auto; }
+  .chart-scroll svg { display: block; min-width: 560px; width: 100%; height: auto; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+    font-family: var(--sans);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .swatch { width: 11px; height: 11px; border-radius: 2px; flex: none; }
+
+  /* ---------- tables ---------- */
+  .tbl-scroll { overflow-x: auto; margin: 26px 0 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+    min-width: 520px;
+  }
+  caption {
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    padding-bottom: 12px;
+    color: var(--ink);
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: baseline;
+  }
+  thead th {
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    color: var(--ink-2);
+    font-weight: 600;
+    border-bottom: 1.5px solid var(--ink-3);
+    white-space: nowrap;
+  }
+  td.n, th.n {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    padding-right: 20px;
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--ink-3); }
+  .drop { color: var(--critical); font-family: var(--mono); font-size: 12.5px; }
+
+  /* ---------- action list ---------- */
+  .actions { counter-reset: act; list-style: none; padding: 0; margin: 0; }
+  .actions > li {
+    counter-increment: act;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .actions > li:first-child { border-top: 1px solid var(--rule); }
+  .actions > li::before {
+    content: counter(act);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ph-b);
+    padding-top: 3px;
+  }
+  .actions h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .actions p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.8; }
+  .actions ul { margin: 0; padding-left: 1.15em; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .actions li + li { margin-top: 5px; }
+  .prio {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    padding: 3px 9px;
+    border: 1px solid var(--ph-b);
+    color: var(--ph-b);
+    margin-bottom: 10px;
+  }
+  .prio.later { border-color: var(--ink-3); color: var(--ink-3); }
+
+  .caveats { font-size: 14px; color: var(--ink-2); padding-left: 1.2em; line-height: 1.85; }
+  .caveats li { margin-bottom: 10px; }
+
+  /* ---------- tooltip ---------- */
+  #tip {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .12s;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.6;
+    padding: 8px 11px;
+    border-radius: 3px;
+    z-index: 50;
+    max-width: 240px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.22);
+  }
+  #tip b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  .hit { cursor: default; }
+  .hit:focus-visible { outline: 2px solid var(--ph-b); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  @media (max-width: 560px) {
+    body { padding: 0 16px 72px; }
+    figure { padding: 18px 16px 14px; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Maternity Food ／ ママ施策 分析メモ</p>
+    <h1>8月の応募減はなぜ起きたか</h1>
+    <div class="meta">
+      <span>2026年8月17日時点</span>
+      <span>対象 63案件／回答 3,206件</span>
+      <span>出典：★ママアンケート・インタビュー施策結果まとめ</span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <p class="label">結論</p>
+    <p>8月の落ち込みは、<mark>アンケートの答えにくさや内容の魅力度では説明できません</mark>。原因は告知が届く母数（リーチ）の縮小で、それは8月のLINE移行から始まったのではなく、<mark>4〜5月のアプリ移行時から2段階で進んでいます</mark>。</p>
+    <p>ただし内容面に改善余地がないわけではありません。過去に大きく効いていたコピーの型が、4月以降まったく使われなくなっています。順序としては、まずリーチを実測して戻す。内容の改善はその後でないと効果が数字に出ません。</p>
+  </div>
+
+  <dl class="stats">
+    <div class="stat">
+      <dt>1案件あたり平均回答数</dt>
+      <dd>69.6<span class="arrow">→</span>40.5<span class="arrow">→</span>32.5<span class="u">件</span></dd>
+      <span class="note">旧チャネル期 → アプリ期 → LINE期。累計で 53% 減。</span>
+    </div>
+    <div class="stat">
+      <dt>8月4案件の回答数レンジ</dt>
+      <dd>31–34<span class="u">件</span></dd>
+      <span class="note">特典も形式もバラバラなのに、ばらつきは変動係数 3.4%。</span>
+    </div>
+    <div class="stat">
+      <dt>13,980円相当の現物特典でも</dt>
+      <dd>31<span class="u">件</span></dd>
+      <span class="note">2月の現物サンプル案件は 185件・125件を集めていた。</span>
+    </div>
+  </dl>
+
+  <!-- =================== 証拠1 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">証拠 ／ タイミング</span>
+      <h2>減り始めたのは8月ではなく、5月です</h2>
+    </div>
+    <div class="col">
+      <p>月次で1案件あたりの平均回答数を並べると、落ち込みは8月に始まったものではありません。<strong>2月をピークに、4月・5月で大きく段差ができ、その水準のまま8月に至っています</strong>。8月（<span class="num">32.5</span>件）は7月（<span class="num">35.0</span>件）とほぼ変わりません。</p>
+      <p>4月は台帳に「ここからアプリ使用」と記録された月、8月は「ここから公式LINE使用」と記録された月です。<strong>大きい段差はアプリ移行のほうに付いており、LINE移行で追加的に起きた低下は小幅です</strong>。LINE移行だけを原因と見ると、実際にはもっと前から進んでいた低下を見落とすことになります。</p>
+    </div>
+
+    <figure>
+      <p class="fig-title">1案件あたり平均回答数の推移</p>
+      <p class="fig-sub">月内の全案件の平均。2025年9月の Liene Japan は回答数「確認中」のため除外。</p>
+      <div class="chart-scroll"><svg id="c1" role="img" aria-label="月次の1案件あたり平均回答数。2026年2月の88.5件をピークに、4月49.1件、5月34.9件へ低下し、8月は32.5件。"></svg></div>
+      <figcaption>ピークの2026年2月（<span class="num">88.5</span>件）から4月（<span class="num">49.1</span>件）・5月（<span class="num">34.9</span>件）で段差が付き、以降は<span class="num">32</span>〜<span class="num">41</span>件で横ばい。8月の値は7月とほぼ同水準です。</figcaption>
+    </figure>
+  </section>
+
+  <!-- =================== 証拠2 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">証拠 ／ ばらつき</span>
+      <h2>案件ごとの差が消えました。これが最も強い手がかりです</h2>
+    </div>
+    <div class="col">
+      <p>もし「内容が答えにくい」「魅力がない」ことが原因なら、<strong>当たり案件と外れ案件の差は大きく出るはずです</strong>。良いテーマ・良い特典の案件は伸び、そうでないものは沈む。実際、旧チャネル期はそうなっていました。回答数は<span class="num">25</span>件から<span class="num">185</span>件まで、実に7倍以上の開きがありました。</p>
+      <p>ところが<strong>8月の4案件は 31・32・33・34件</strong>。特典が13,980円相当の現物のものも、特典がまったくないものも、回答者全員にクーポンが出るものも、すべて同じ数字に着地しています。<strong>内容の良し悪しが結果に反映されていない</strong>——これは内容が制約になっていないことの裏返しで、届く人数のほうが先に頭打ちになっているときに現れる形です。</p>
+    </div>
+
+    <figure>
+      <p class="fig-title">案件ごとの回答数の散らばり</p>
+      <p class="fig-sub">点1つが1案件。横位置は重なりを避けるためにずらしています。横線は中央値。</p>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--ph-a)"></i>旧チャネル期（2025/09–2026/03）</span>
+        <span><i class="swatch" style="background:var(--ph-b)"></i>コミュニティアプリ期（2026/04–07）</span>
+        <span><i class="swatch" style="background:var(--ph-c)"></i>公式LINE期（2026/08–）</span>
+      </div>
+      <div class="chart-scroll"><svg id="c2" role="img" aria-label="フェーズ別の案件ごと回答数の分布。旧チャネル期は25件から185件まで広く散らばり、アプリ期は18件から71件、LINE期は31件から34件に集中している。"></svg></div>
+      <figcaption>幅（変動係数）は <span class="num">51.5%</span> → <span class="num">30.8%</span> → <span class="num">3.4%</span>。散らばりが消えるほど、案件の中身ではなく共通の上限が結果を決めていることを意味します。8月はまだ4件・月途中である点は割り引いて読む必要がありますが、それでも4件が3件幅に収まるのは偶然としては起こりにくい形です。</figcaption>
+      </figure>
+  </section>
+
+  <!-- =================== 証拠3 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">証拠 ／ 条件を揃えた比較</span>
+      <h2>特典の種類を揃えても、同じ幅で下がっています</h2>
+    </div>
+    <div class="col">
+      <p>「最近は特典が弱い案件が増えたのでは」という見方も検証しました。特典タイプごとに分けて時期を比べると、<strong>どのタイプでも同じように下がっています</strong>。現物サンプル付きは <span class="num">104.5</span>→<span class="num">39.8</span>→<span class="num">31.0</span> 件、特典なしは <span class="num">70.9</span>→<span class="num">43.0</span>→<span class="num">32.0</span> 件。特典の構成が変わったせいではありません。</p>
+    </div>
+
+    <figure>
+      <p class="fig-title">特典タイプ別・平均回答数</p>
+      <p class="fig-sub">金券・謝礼型はLINE期に該当案件がないため2区分のみ。</p>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--ph-a)"></i>旧チャネル期</span>
+        <span><i class="swatch" style="background:var(--ph-b)"></i>アプリ期</span>
+        <span><i class="swatch" style="background:var(--ph-c)"></i>LINE期</span>
+      </div>
+      <div class="chart-scroll"><svg id="c3" role="img" aria-label="特典タイプ別の平均回答数。現物サンプルは104.5件から39.8件、31.0件へ。特典なしは70.9件から43.0件、32.0件へ。クーポンは54.8件から39.6件、33.5件へ。いずれも同様に低下している。"></svg></div>
+      <figcaption>特典を強くしても弱くしても着地点が変わらない状態です。特典設計が効かなくなっているのではなく、効かせる相手の数が足りていません。</figcaption>
+    </figure>
+
+    <div class="tbl-scroll">
+      <table>
+        <caption>8月の4案件：特典の実質価値と回答数</caption>
+        <thead>
+          <tr><th>企業</th><th>特典</th><th class="n">回答数</th><th>比較対象</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>チャージエブリー</td><td>Potame本体 13,980円相当（現物）</td><td class="n">31</td><td>過去最高水準の特典</td></tr>
+          <tr><td>アイコミュニケーションズ</td><td>なし</td><td class="n">32</td><td>最低水準の特典</td></tr>
+          <tr><td>デルタインターナショナル</td><td>10%OFFクーポン</td><td class="n">33</td><td>中程度</td></tr>
+          <tr><td>アスカネット</td><td>全商品35%OFFクーポン（回答者全員）</td><td class="n">34</td><td>1月に同型で85件の実績</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-scroll">
+      <table>
+        <caption>同じ型の案件を時系列で並べた比較</caption>
+        <thead>
+          <tr><th>案件の型</th><th>実施月・案件</th><th class="n">回答数</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="2">タイトルで「回答者全員に特典」を先出し</td><td>2026/01 Mellia（フェムケア）</td><td class="n">85</td></tr>
+          <tr><td>2026/08 アスカネット（子どもの写真）<span class="drop">　−60%</span></td><td class="n">34</td></tr>
+          <tr><td rowspan="3">特典なし × ママの困りごとが主題</td><td>2025/12 ムネ製薬（書籍表紙）</td><td class="n">110</td></tr>
+          <tr><td>2026/06 日本電業工作（車内置き去り防止）</td><td class="n">63</td></tr>
+          <tr><td>2026/08 アイコミュニケーションズ（子どもと防災）<span class="drop">　−71%</span></td><td class="n">32</td></tr>
+          <tr><td rowspan="2">現物サンプル／モニター募集</td><td>2026/02 フィリア（生はちみつ・60名枠）</td><td class="n">185</td></tr>
+          <tr><td>2026/08 チャージエブリー（13,980円相当）<span class="drop">　−83%</span></td><td class="n">31</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- =================== 内容要因 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">とはいえ ／ 内容側の実在するレバー</span>
+      <h2>内容が原因ではない、と「内容を直さなくていい」は別の話です</h2>
+    </div>
+    <div class="col">
+      <p>内容は今の落ち込みの主因ではありませんが、<strong>過去に確実に効いていた型が、4月以降まったく使われなくなっています</strong>。台帳とフォームのタイトルを突き合わせると、次の5点が具体的に確認できました。リーチが戻ったときに差が出るのはここです。</p>
+    </div>
+
+    <div class="tbl-scroll">
+      <table>
+        <caption>過去に効いた型と、直近の使用状況</caption>
+        <thead>
+          <tr><th>効いていた型</th><th>実績</th><th>直近の使用状況</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>「どなたでもご応募OK！」<br><span style="color:var(--ink-3);font-size:12.5px">応募資格の不安を先に消す</span></td>
+            <td>使用2件で <span class="num">185</span>件・<span class="num">70</span>件<br><span style="color:var(--ink-3);font-size:12.5px">同時期の他案件平均は 65.1件</span></td>
+            <td><span class="drop">2026/04以降 0回</span></td>
+          </tr>
+          <tr>
+            <td>所要時間の明示<br><span style="color:var(--ink-3);font-size:12.5px">「かんたん60秒アンケート！」</span></td>
+            <td><span class="num">82</span>件（2025/09 エミナル）</td>
+            <td><span class="drop">2025/10以降 0回</span></td>
+          </tr>
+          <tr>
+            <td>タイトルへの特典先出し<br><span style="color:var(--ink-3);font-size:12.5px">【回答者全員に◯◯】</span></td>
+            <td>1月 Mellia <span class="num">85</span>件</td>
+            <td><span class="drop">8月は4件中3件が未記載</span><br><span style="color:var(--ink-3);font-size:12.5px">13,980円相当の案件もタイトルに書いていない</span></td>
+          </tr>
+          <tr>
+            <td>モニター枠を絞りすぎない<br><span style="color:var(--ink-3);font-size:12.5px">当選見込みが応募動機を左右する</span></td>
+            <td>60名枠 → <span class="num">185</span>件<br>50名枠 → <span class="num">125</span>件</td>
+            <td><span class="drop">直近は 3〜10名枠が中心 → 18〜34件</span></td>
+          </tr>
+          <tr>
+            <td>主語をママの困りごとに置く<br><span style="color:var(--ink-3);font-size:12.5px">商材名・社名を前に出さない</span></td>
+            <td>消火ツール実態調査 <span class="num">106</span>件<br>車内置き去り防止 <span class="num">63</span>件</td>
+            <td><span class="drop">商材名が主語の案件は 23〜42件</span><br><span style="color:var(--ink-3);font-size:12.5px">ステムセル 23／Elevate 29／Potame 31</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="col">
+      <h3>「答えにくさ」については判断材料が足りません</h3>
+      <p>設問数・自由記述の量・所要時間といった、答えにくさを直接測れるデータは台帳にありません。フォーム本文も外部から取得できませんでした。ただし<strong>同一テーマの再送で下がる傾向（プラセス 乳歯ケース 第一弾 <span class="num">38</span>件 → 第二弾 <span class="num">31</span>件）</strong>は確認できたので、テーマの使い回し間隔は管理する価値があります。答えにくさを疑うなら、フォームの離脱率（開いた人のうち送信した割合）を測るのが最短です。</p>
+    </div>
+  </section>
+
+  <!-- =================== 打ち手 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">打ち手</span>
+      <h2>まず切り分ける。次に測る。内容改善はその後で効きます</h2>
+    </div>
+
+    <ol class="actions">
+      <li>
+        <div>
+          <span class="prio">今週中／費用ほぼゼロ</span>
+          <h3>8月案件にリマインド配信を1回打って、原因を確定させる</h3>
+          <p>クリケットジャパンの案件では、再告知だけで <span class="num">+63</span>件（<span class="num">60</span>件 → 累計 <span class="num">123</span>件）を積み増した実績があります。同じことを8月の案件で試せば、その場で決着します。</p>
+          <ul>
+            <li>回答が伸びる → 内容ではなくリーチ・配信の問題（本レポートの見立て通り）</li>
+            <li>ほとんど伸びない → 届いている人には既に届き切っている。友だち数そのものが上限</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="prio">最優先</span>
+          <h3>LINEの配信実績を案件ごとに記録する</h3>
+          <p>現在の台帳には<strong>「回答数」しか記録がありません</strong>。そのため、配信が届いていないのか、開かれていないのか、開かれたが答えられていないのかを切り分けられません。ここが最大の盲点です。次の4つを列として足してください。</p>
+          <ul>
+            <li>配信通数（実際に送った友だち数）</li>
+            <li>開封／クリック数（フォームURLのクリック）</li>
+            <li>フォーム送信数 ＝ 現在の「回答数」</li>
+            <li>ブロック率・友だち数の推移</li>
+          </ul>
+          <p style="margin-top:12px">回答数が毎回 <span class="num">32</span>件前後に張り付く現象は、<strong>毎回同じ限られた母数にしか配信できていない</strong>状態と強く整合します。セグメント配信で絞り込みすぎていないか、プランの月間配信通数上限に当たっていないかも合わせて確認してください。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="prio">最優先</span>
+          <h3>旧アプリ会員のLINE移行率を測り、未移行者を回収する</h3>
+          <p>アプリ期の平均は <span class="num">40.5</span>件、LINE期は <span class="num">32.5</span>件。単純計算で母数が8割に落ちた水準です。さらにアプリ期自体が旧チャネル期の <span class="num">58%</span> まで落ちているので、<strong>移行のたびに人が抜けている可能性</strong>があります。旧アプリの会員数と現在のLINE友だち数を突き合わせ、差分に移行導線を再送してください。</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="prio later">リーチ回復後に効く</span>
+          <h3>過去に効いた型をテンプレートに戻す</h3>
+          <p>企業への提案時に、フォームのタイトルを次の形に統一します。今からやっても損はありませんが、効果が数字で見えるのはリーチが戻ってからです。</p>
+          <ul>
+            <li>【回答者全員に◯◯】を先頭に置く（特典がある案件で書かないのは機会損失）</li>
+            <li>「どなたでもご応募OK！」で応募資格の不安を消す</li>
+            <li>所要時間を明示する（「かんたん60秒」）</li>
+            <li>モニター枠が少数（3〜10名）のときは、回答者全員特典を必ず併記する</li>
+            <li>主語を商材名ではなくママの困りごとにする</li>
+            <li>同じテーマの再送は間隔を空ける</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- =================== 注意 =================== -->
+  <section>
+    <div class="sec-head col">
+      <span class="kicker">前提</span>
+      <h2>この分析の限界と、台帳で見つかった不整合</h2>
+    </div>
+    <div class="col">
+      <ul class="caveats">
+        <li><strong>8月は月途中です。</strong>2026年8月17日時点の集計で、4案件はまだ回収期間中の可能性があります。ただし過去の案件は告知後数日で大半が集まっており（生はちみつは4日で185件、蒸し大豆は20分で50名枠到達）、大きく積み上がる見込みは薄いと考えられます。</li>
+        <li><strong>月次サマリーの数値が明細と合っていません。</strong>サマリー欄は総案件数 <span class="num">34</span>件・総回答数 <span class="num">2,106</span>件となっていますが、明細を集計すると <span class="num">63</span>件・<span class="num">3,206</span>件です。2026年5月も明細合計 <span class="num">244</span>件に対しサマリーは <span class="num">120</span>件。本レポートはすべて明細から再集計しています。</li>
+        <li><strong>AozoraFern合同会社（2026/06）のフォームURLが別のフォームを指しています。</strong>リンク先は8月9日作成の「この冬の『防寒＋防水』アウター」で、台帳の「赤ちゃんの睡眠とおくるみ」とは別物です。転記ミスの可能性があります。</li>
+        <li><strong>Liene Japan（2025/09）は回答数が「確認中」のままです。</strong>平均の計算から除外しています。</li>
+        <li><strong>「回答希望数」列が自由記述のため、達成率を横断比較できません。</strong>「最大数でお願いします」「多ければ多いほど」などが混在しています。数値と「上限なし」フラグに分けると、企業への報告が楽になります。</li>
+        <li><strong>因果は特定していません。</strong>本レポートが示しているのは「内容・特典の違いで説明できない共通の低下がある」ことです。それがLINEの友だち数なのか、配信設定なのか、通知の見られ方なのかは、打ち手2の実測データがなければ確定できません。</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text) {
+    var n = document.createElementNS(SVGNS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  /* ---------- shared tooltip ---------- */
+  var tip = document.getElementById("tip");
+  function bindTip(node, html) {
+    node.classList.add("hit");
+    node.setAttribute("tabindex", "0");
+    function show(ev) {
+      tip.innerHTML = html;
+      tip.style.opacity = "1";
+      var r = node.getBoundingClientRect();
+      var x = (ev && ev.clientX != null) ? ev.clientX : r.left + r.width / 2;
+      var y = (ev && ev.clientY != null) ? ev.clientY : r.top;
+      var w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+      var top = y - h - 12;
+      if (top < 8) top = y + 18;
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+    }
+    function hide() { tip.style.opacity = "0"; }
+    node.addEventListener("mouseenter", show);
+    node.addEventListener("mousemove", show);
+    node.addEventListener("mouseleave", hide);
+    node.addEventListener("focus", show);
+    node.addEventListener("blur", hide);
+  }
+
+  /* =========================================================
+     Chart 1 — monthly average
+     ========================================================= */
+  var MONTHS = [
+    { m: "9",  y: "2025", v: 78.3, n: 3,  p: 0 },
+    { m: "10", y: "",     v: 60.0, n: 1,  p: 0 },
+    { m: "11", y: "",     v: 64.0, n: 1,  p: 0 },
+    { m: "12", y: "",     v: 57.7, n: 3,  p: 0 },
+    { m: "1",  y: "2026", v: 59.1, n: 8,  p: 0 },
+    { m: "2",  y: "",     v: 88.5, n: 6,  p: 0 },
+    { m: "3",  y: "",     v: 68.3, n: 3,  p: 0 },
+    { m: "4",  y: "",     v: 49.1, n: 7,  p: 1 },
+    { m: "5",  y: "",     v: 34.9, n: 7,  p: 1 },
+    { m: "6",  y: "",     v: 40.9, n: 14, p: 1 },
+    { m: "7",  y: "",     v: 35.0, n: 5,  p: 1 },
+    { m: "8",  y: "",     v: 32.5, n: 4,  p: 2 }
+  ];
+  var PHASE_NAMES = ["旧チャネル期", "コミュニティアプリ期", "公式LINE期"];
+
+  function drawC1() {
+    var svg = document.getElementById("c1");
+    svg.innerHTML = "";
+    var W = 880, H = 360, L = 62, R = 16, T = 54, B = 62;
+    var pw = W - L - R, ph = H - T - B;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+    var C = [cssVar("--ph-a"), cssVar("--ph-b"), cssVar("--ph-c")];
+    var GRID = cssVar("--grid"), INK2 = cssVar("--ink-2"), INK3 = cssVar("--ink-3"), INK = cssVar("--ink");
+
+    var max = 100;
+    function yOf(v) { return T + ph - (v / max) * ph; }
+
+    /* phase bands */
+    var bandStart = 0;
+    for (var i = 1; i <= MONTHS.length; i++) {
+      if (i === MONTHS.length || MONTHS[i].p !== MONTHS[bandStart].p) {
+        var x0 = L + (bandStart / MONTHS.length) * pw;
+        var x1 = L + (i / MONTHS.length) * pw;
+        if (MONTHS[bandStart].p > 0) {
+          svg.appendChild(el("rect", {
+            x: x0, y: T - 30, width: x1 - x0, height: ph + 30,
+            fill: C[MONTHS[bandStart].p], opacity: MONTHS[bandStart].p === 2 ? 0.10 : 0.055
+          }));
+        }
+        svg.appendChild(el("line", { x1: x0, y1: T - 30, x2: x0, y2: T + ph, stroke: INK3, "stroke-width": 1, "stroke-dasharray": "3 3", opacity: bandStart === 0 ? 0 : 0.7 }));
+        svg.appendChild(el("text", {
+          x: x0 + 7, y: T - 36, fill: INK2, "font-size": 11.5, "font-family": "system-ui, sans-serif"
+        }, PHASE_NAMES[MONTHS[bandStart].p]));
+        bandStart = i;
+      }
+    }
+
+    /* gridlines */
+    [0, 25, 50, 75, 100].forEach(function (g) {
+      svg.appendChild(el("line", { x1: L, y1: yOf(g), x2: L + pw, y2: yOf(g), stroke: g === 0 ? INK3 : GRID, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 10, y: yOf(g) + 4, fill: INK3, "font-size": 11, "text-anchor": "end", "font-family": "ui-monospace, monospace" }, g === 100 ? "100 件" : String(g)));
+    });
+
+    var step = pw / MONTHS.length, bw = Math.min(38, step * 0.56);
+    MONTHS.forEach(function (d, i) {
+      var cx = L + step * (i + 0.5);
+      var y = yOf(d.v), h = T + ph - y;
+      var g = el("g", {});
+      g.appendChild(el("rect", { x: cx - bw / 2, y: y, width: bw, height: h, fill: C[d.p], rx: 4, ry: 4 }));
+      g.appendChild(el("rect", { x: cx - bw / 2, y: T + ph - 5, width: bw, height: 5, fill: C[d.p] }));
+      svg.appendChild(g);
+
+      svg.appendChild(el("text", { x: cx, y: y - 9, fill: INK, "font-size": 11.5, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, d.v.toFixed(1)));
+      svg.appendChild(el("text", { x: cx, y: T + ph + 20, fill: INK2, "font-size": 11.5, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, d.m + "月"));
+      if (d.y) svg.appendChild(el("text", { x: cx, y: T + ph + 37, fill: INK3, "font-size": 10.5, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, d.y));
+
+      var hit = el("rect", { x: cx - step / 2, y: T - 30, width: step, height: ph + 30, fill: "transparent" });
+      bindTip(hit, (d.y || "2026") + "年" + d.m + "月<br>平均 <b>" + d.v.toFixed(1) + "</b> 件／案件<br>実施 <b>" + d.n + "</b> 件<br>" + PHASE_NAMES[d.p]);
+      svg.appendChild(hit);
+    });
+  }
+
+  /* =========================================================
+     Chart 2 — dot strip
+     ========================================================= */
+  var PHASES = [
+    { name: "旧チャネル期", sub: "2025/09 – 2026/03", med: 60, cv: "51.5%",
+      v: [51,82,102,60,64,25,110,38,42,63,107,39,85,46,46,45,46,185,42,74,59,125,70,29,106] },
+    { name: "コミュニティアプリ期", sub: "2026/04 – 2026/07", med: 39, cv: "30.8%",
+      v: [57,71,41,59,39,38,39,29,30,31,30,27,56,41,51,45,39,62,47,63,30,41,49,32,39,18,29,27,46,34,30,23,42] },
+    { name: "公式LINE期", sub: "2026/08 –", med: 32.5, cv: "3.4%",
+      v: [31,32,33,34] }
+  ];
+
+  function drawC2() {
+    var svg = document.getElementById("c2");
+    svg.innerHTML = "";
+    var W = 880, H = 440, L = 92, R = 28, T = 40, B = 80;
+    var pw = W - L - R, ph = H - T - B;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+    var C = [cssVar("--ph-a"), cssVar("--ph-b"), cssVar("--ph-c")];
+    var GRID = cssVar("--grid"), INK2 = cssVar("--ink-2"), INK3 = cssVar("--ink-3"), INK = cssVar("--ink"), PAPER = cssVar("--raised");
+
+    var max = 200;
+    function yOf(v) { return T + ph - (v / max) * ph; }
+
+    [0, 50, 100, 150, 200].forEach(function (g) {
+      svg.appendChild(el("line", { x1: L - 30, y1: yOf(g), x2: L + pw, y2: yOf(g), stroke: g === 0 ? INK3 : GRID, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 38, y: yOf(g) + 4, fill: INK3, "font-size": 11, "text-anchor": "end", "font-family": "ui-monospace, monospace" }, g === 200 ? "200 件" : String(g)));
+    });
+
+    var step = pw / PHASES.length, halfBand = 52;
+    PHASES.forEach(function (p, pi) {
+      var cx = L + step * (pi + 0.5);
+      var lo = Math.min.apply(null, p.v), hi = Math.max.apply(null, p.v);
+      var yTop = yOf(hi), yBot = yOf(lo), bandH = yBot - yTop;
+
+      /* range band — the shrinking spread is the point of this chart */
+      svg.appendChild(el("rect", {
+        x: cx - halfBand, y: yTop, width: halfBand * 2, height: Math.max(bandH, 3),
+        fill: C[pi], opacity: .12
+      }));
+      [yTop, yBot].forEach(function (yy) {
+        svg.appendChild(el("line", { x1: cx - halfBand, y1: yy, x2: cx + halfBand, y2: yy, stroke: C[pi], "stroke-width": 1.5, opacity: .65 }));
+      });
+
+      /* range labels — collapse to one when the band is too thin for two */
+      if (bandH > 34) {
+        svg.appendChild(el("text", { x: cx + halfBand + 8, y: yTop + 4, fill: INK2, "font-size": 11, "font-family": "ui-monospace, monospace" }, hi));
+        svg.appendChild(el("text", { x: cx + halfBand + 8, y: yBot + 4, fill: INK2, "font-size": 11, "font-family": "ui-monospace, monospace" }, lo));
+      } else {
+        svg.appendChild(el("text", { x: cx + halfBand + 8, y: yTop + 4, fill: INK2, "font-size": 11, "font-family": "ui-monospace, monospace" }, lo + "–" + hi));
+      }
+
+      /* beeswarm — cluster by actual pixel proximity so near-identical values
+         always share one row instead of splitting across a fixed grid */
+      var sorted = p.v.slice().sort(function (a, b) { return b - a; });
+      var clusters = [], cur = null;
+      sorted.forEach(function (v) {
+        if (!cur || Math.abs(yOf(v) - yOf(cur[0])) >= 12) { cur = [v]; clusters.push(cur); }
+        else cur.push(v);
+      });
+      clusters.forEach(function (row) {
+        row.forEach(function (v, i) {
+          var off = (i % 2 === 0 ? 1 : -1) * Math.ceil(i / 2) * 11;
+          var c = el("circle", { cx: cx + off, cy: yOf(v), r: 5.5, fill: C[pi], stroke: PAPER, "stroke-width": 2 });
+          bindTip(c, p.name + "<br>回答 <b>" + v + "</b> 件");
+          svg.appendChild(c);
+        });
+      });
+
+      /* median — labelled outside the band so it never sits on the dots */
+      svg.appendChild(el("line", { x1: cx - halfBand - 6, y1: yOf(p.med), x2: cx + halfBand, y2: yOf(p.med), stroke: INK, "stroke-width": 1.5 }));
+      svg.appendChild(el("text", { x: cx - halfBand - 12, y: yOf(p.med) + 4, fill: INK, "font-size": 10.5, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, "中央値 " + p.med));
+
+      /* axis labels */
+      svg.appendChild(el("text", { x: cx, y: T + ph + 24, fill: INK, "font-size": 12.5, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, p.name));
+      svg.appendChild(el("text", { x: cx, y: T + ph + 41, fill: INK3, "font-size": 10.5, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, p.sub));
+      svg.appendChild(el("text", { x: cx, y: T + ph + 61, fill: INK2, "font-size": 11, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, p.v.length + "件／ばらつき " + p.cv));
+    });
+  }
+
+  /* =========================================================
+     Chart 3 — incentive type
+     ========================================================= */
+  var INC = [
+    { name: "現物サンプル", v: [104.5, 39.8, 31.0], n: [6, 17, 1] },
+    { name: "特典なし",     v: [70.9, 43.0, 32.0],  n: [8, 10, 1] },
+    { name: "クーポン",     v: [54.8, 39.6, 33.5],  n: [8, 5, 2] },
+    { name: "金券・謝礼",   v: [36.3, 30.0, null],  n: [3, 1, 0] }
+  ];
+
+  function drawC3() {
+    var svg = document.getElementById("c3");
+    svg.innerHTML = "";
+    var W = 880, H = 330, L = 62, R = 16, T = 30, B = 56;
+    var pw = W - L - R, ph = H - T - B;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+    var C = [cssVar("--ph-a"), cssVar("--ph-b"), cssVar("--ph-c")];
+    var GRID = cssVar("--grid"), INK2 = cssVar("--ink-2"), INK3 = cssVar("--ink-3"), INK = cssVar("--ink");
+    var PHN = ["旧チャネル期", "アプリ期", "LINE期"];
+
+    var max = 110;
+    function yOf(v) { return T + ph - (v / max) * ph; }
+
+    [0, 25, 50, 75, 100].forEach(function (g) {
+      svg.appendChild(el("line", { x1: L, y1: yOf(g), x2: L + pw, y2: yOf(g), stroke: g === 0 ? INK3 : GRID, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 10, y: yOf(g) + 4, fill: INK3, "font-size": 11, "text-anchor": "end", "font-family": "ui-monospace, monospace" }, g === 100 ? "100 件" : String(g)));
+    });
+
+    var step = pw / INC.length, bw = Math.min(34, step * 0.21);
+    INC.forEach(function (d, i) {
+      var gx = L + step * (i + 0.5);
+      d.v.forEach(function (v, j) {
+        if (v == null) return;
+        var cx = gx + (j - 1) * (bw + 2);
+        var y = yOf(v), h = T + ph - y;
+        svg.appendChild(el("rect", { x: cx - bw / 2, y: y, width: bw, height: h, fill: C[j], rx: 4, ry: 4 }));
+        svg.appendChild(el("rect", { x: cx - bw / 2, y: T + ph - 5, width: bw, height: 5, fill: C[j] }));
+        svg.appendChild(el("text", { x: cx, y: y - 8, fill: INK, "font-size": 11, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, v.toFixed(1)));
+        var hit = el("rect", { x: cx - bw / 2 - 1, y: T, width: bw + 2, height: ph, fill: "transparent" });
+        bindTip(hit, d.name + " × " + PHN[j] + "<br>平均 <b>" + v.toFixed(1) + "</b> 件<br>対象 <b>" + d.n[j] + "</b> 案件");
+        svg.appendChild(hit);
+      });
+      svg.appendChild(el("text", { x: gx, y: T + ph + 24, fill: INK, "font-size": 12.5, "text-anchor": "middle", "font-family": "system-ui, sans-serif" }, d.name));
+      svg.appendChild(el("text", { x: gx, y: T + ph + 41, fill: INK3, "font-size": 10.5, "text-anchor": "middle", "font-family": "ui-monospace, monospace" }, d.n[0] + " / " + d.n[1] + " / " + d.n[2] + " 件"));
+    });
+  }
+
+  function drawAll() { drawC1(); drawC2(); drawC3(); }
+  drawAll();
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", drawAll);
+  }
+  new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
